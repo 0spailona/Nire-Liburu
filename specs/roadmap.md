@@ -1,18 +1,18 @@
 # Implementation Roadmap
 
-Status: Approved (design), execution gated by explicit owner command
+Status: Approved (design); execution owner-sanctioned — Phase 0 (T0.1–T0.2) executed
 
 This file is the execution plan for building the Nire-Liburu v1 Android app
 from the specs in this repository. It does not change any decision: every task
-cites the ADR or domain spec that governs it. Execution does not start until
-the owner explicitly commands it.
+cites the ADR or domain spec that governs it. Each phase starts only on the
+owner's explicit command (see the Status line above for execution so far).
 
 Sources of truth (read order for any task): [INDEX.md](./INDEX.md) →
 [architecture/overview.md](./architecture/overview.md) → the cited domain/ADR.
 
 ## Phases
 
-- [ ] Phase 0 — Project bootstrap
+- [x] Phase 0 — Project bootstrap
 - [ ] Phase 1 — Data layer (models, Room, repositories)
 - [ ] Phase 2 — Formats: txt + fb2 parsing and pagination engine
 - [ ] Phase 3 — Library: import, grid, delete
@@ -87,7 +87,7 @@ Phase 2 and the data half of Phase 3 can run in parallel after Phase 1.
 ### T1.2 Room schema and repositories
 
 - What: Local persistence for books and pending sync operations.
-- How: Entities `BookEntity` (id, displayName, author, format, addedAt,
+- How: Entities `BookEntity` (bookId, displayName, author, format, addedAt,
   lastReadAt, needsDownload, driveFileId nullable, localUri nullable),
   `PendingOpEntity` (sync queue rows for WorkManager). DAOs behind repository
   interfaces; no Google/Drive imports allowed in this layer (overview
@@ -254,7 +254,9 @@ Phase 2 and the data half of Phase 3 can run in parallel after Phase 1.
   sync error types per the contract mapping table; mobile-data guard:
   silent ≤ limit, confirm dialog above it on metered, Wi-Fi never asks,
   refusal leaves a metadata-only card (ADR-010 p.5).
-- Where: `sync/drive` package (the only package importing Drive types).
+- Where: `data/drive` package (`data.drive`, per the contract's Interfaces
+  table and ADR-012 — the only package importing Drive types). The sync
+  coordinator and `ProgressPushWorker` stay in `sync/` (T5.3).
 - Acceptance criteria:
   - Contract test suite passes against the Drive test double AND a live
     smoke account: upload/list/download/delete for books and progress.
@@ -333,7 +335,12 @@ Phase 2 and the data half of Phase 3 can run in parallel after Phase 1.
 - What: Signed beta build distributed for testing.
 - How: Per ADR-006: beta APK, both scopes non-sensitive so no strict
   verification needed; proguard rules for kotlinx.serialization and Hilt;
-  versioning beta scheme.
+  versioning beta scheme; launcher icon (clears the deferred
+  MissingApplicationIcon lint finding) and `shrinkResources` with the
+  resulting keep rules (clears NotShrinkingResources); on the SDK raise
+  (ADR-014), re-verify the ADR-009 p.1 portrait lock against Android 16+
+  large-screen behavior and record the outcome — a new ADR if the lock
+  can no longer be guaranteed.
 - Where: CI config + release profile.
 - Acceptance criteria:
   - `./gradlew assembleRelease` produces a signed APK that installs and passes
@@ -348,7 +355,8 @@ Phase 2 and the data half of Phase 3 can run in parallel after Phase 1.
 1. One task per branch; acceptance criteria are the definition of done.
 2. Never edit an accepted ADR to fit code; write a new ADR and mark the old
    one partially superseded (WORKFLOW rule).
-3. Every task's "Where" paths are created fresh — no code exists yet; specs
-   remain authoritative when code and spec disagree (fix the code).
+3. Phase 0's paths exist under `app/`; each later task creates its "Where"
+   paths when it runs. Specs remain authoritative when code and spec
+   disagree (fix the code).
 4. Decision points from T0.2 must be resolved before the phase that consumes
    them; record outcomes in new ADRs or documented constants.

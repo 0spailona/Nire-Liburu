@@ -14,22 +14,7 @@ Specifications are the **source of truth** about the intended behavior of the sy
 - **Contracts** are a separate first-class entity for describing boundaries between layers.
 - Every claim in a spec is **traceable to actual code** in this repository. Unverified statements carry a `<!-- TODO: verify -->` marker.
 
-## 2. Bootstrap Phase
-
-This spec system was initialized while the repository contained **no application code** (only `README.md`). Consequences:
-
-- `architecture/`, `domains/`, and `contracts/` are empty by design. Nothing was invented to fill them.
-- The first specs must be written **when real code exists**, following the procedure in [Section 6](#6-workflow-for-typical-tasks).
-- Until then, the only valid operations are: creating ADRs for decisions already made, and improving the governance docs themselves (this file, [META.md](META.md), [INDEX.md](INDEX.md)).
-
-### When the first code lands
-
-1. Analyze the codebase: layers, domains, boundaries, entry points, configuration.
-2. Create the first architecture spec(s) in `architecture/` and domain spec(s) in `domains/`, using templates from [META.md](META.md).
-3. Add rows to the task → spec table in [INDEX.md](INDEX.md) and draw the dependency graph.
-4. Remove the "Bootstrap state" notices from [INDEX.md](INDEX.md) and [META.md](META.md), and this section.
-
-## 3. Getting Started: Navigation
+## 2. Getting Started: Navigation
 
 ### Step 1: INDEX.md
 
@@ -50,7 +35,7 @@ Every domain with multiple files has a `README.md` — the entry point. It conta
 
 When you need details about a specific component — navigate to the corresponding domain file.
 
-## 4. Document Formats
+## 3. Document Formats
 
 The system uses 5 strictly defined formats. Every new document MUST follow the corresponding template from [META.md](META.md).
 
@@ -60,7 +45,7 @@ The system uses 5 strictly defined formats. Every new document MUST follow the c
 4. **Architecture** — `architecture/*.md` (4+ required sections)
 5. **ADR** — `decisions/NNN-slug.md` (5 required sections)
 
-## 5. Cross-References
+## 4. Cross-References
 
 Rules for linking between specs:
 
@@ -77,7 +62,7 @@ Rules for linking between specs:
 
 Rule: all links are **relative from `specs/`**. Section anchors — lowercase, hyphen-separated.
 
-## 6. Workflow for Typical Tasks
+## 5. Workflow for Typical Tasks
 
 ### "Implement a new feature in an existing domain"
 
@@ -103,7 +88,7 @@ Rule: all links are **relative from `specs/`**. Section anchors — lowercase, h
 1. Search in `decisions/` — there may already be an ADR
 2. If not — look at the `## Invariants` section of the corresponding domain spec
 
-## 7. Working with ADRs
+## 6. Working with ADRs
 
 ### Creating a New ADR
 
@@ -118,7 +103,7 @@ Rule: all links are **relative from `specs/`**. Section anchors — lowercase, h
 2. In the old ADR, change `## Status` to `Superseded by [NNN](./NNN-slug.md)`
 3. This is the only permissible edit to an accepted ADR
 
-## 8. Content Formatting Principles
+## 7. Content Formatting Principles
 
 ### Invariants — Affirmative Only
 
@@ -149,7 +134,7 @@ Tables are the preferred format for: interface catalogs, tool registries, config
 
 For flows and architecture — ASCII art (not Mermaid), to work without a renderer.
 
-## 9. Anti-Patterns
+## 8. Anti-Patterns
 
 | Anti-pattern | Why it's bad | What to do instead |
 | --- | --- | --- |
@@ -161,7 +146,7 @@ For flows and architecture — ASCII art (not Mermaid), to work without a render
 | State invariants negatively | Harder to verify compliance | Use affirmative phrasing |
 | Add filler and human-oriented explanations | Wastes the agent's context window | Only necessary and sufficient information |
 
-## 10. Quick Start (TL;DR)
+## 9. Quick Start (TL;DR)
 
 1. **Need to learn something** → [INDEX.md](INDEX.md) → find task → go to spec
 2. **Need to change code** → read domain spec + contract → implement → update spec

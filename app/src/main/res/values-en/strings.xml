@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  English resources per ADR-010 p.3 (values-en/). The brand name is not
+  translated; future user-facing strings get their EN counterpart here.
+-->
+<resources>
+
+    <string name="app_name">Nire-Liburu</string>
+
+</resources>

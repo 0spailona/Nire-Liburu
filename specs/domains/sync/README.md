@@ -8,14 +8,14 @@ deferred retries and the one-time local→cloud mode upgrade.
 
 ## Key Files
 
-- `app/src/main/kotlin/…/sync/SyncCoordinator.kt` — orchestrates pull/push,
+- `app/src/main/java/com/nireliburu/sync/SyncCoordinator.kt` — orchestrates pull/push,
   invoked by ReaderViewModel at open/close <!-- TODO: verify when code exists
   -->
-- `app/src/main/kotlin/…/sync/LwwResolver.kt` — deterministic conflict
+- `app/src/main/java/com/nireliburu/sync/LwwResolver.kt` — deterministic conflict
   resolution (ADR-002)
-- `app/src/main/kotlin/…/sync/ProgressPushWorker.kt` — WorkManager worker
+- `app/src/main/java/com/nireliburu/sync/ProgressPushWorker.kt` — WorkManager worker
   retrying failed pushes
-- `app/src/main/kotlin/…/sync/ModeUpgradeUseCase.kt` — one-time merge on
+- `app/src/main/java/com/nireliburu/sync/ModeUpgradeUseCase.kt` — one-time merge on
   sign-in
 
 ## Core Types
@@ -127,7 +127,9 @@ never a progress orphan
 ## Configuration
 
 - Backoff: exponential, initial 30 s, factor 2, max attempt count 10,
-  network type UNMETERED = false (any network) <!-- TODO: verify values -->.
+  network type UNMETERED = false (any network) — values fixed in code as
+  `app/src/main/java/com/nireliburu/core/AppConfig.kt` `SyncRetryConfig`
+  (T0.2).
 - WorkManager unique work name per bookId: `progress-push-<bookId>`.
 
 ## Extension Points

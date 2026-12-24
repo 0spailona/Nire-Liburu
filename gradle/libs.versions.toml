@@ -1,0 +1,135 @@
+# Version catalog for Nire-Liburu.
+#
+# Version provenance: every version below was cross-checked against the
+# official registry metadata / release notes at adoption time (not from
+# memory):
+#   - Gradle: https://services.gradle.org/versions/current (9.7.1)
+#   - AGP / AndroidX / Google libraries: Google Maven
+#     (https://dl.google.com/android/maven2), latest stable line chosen;
+#     pre-releases (alpha/beta/rc) excluded.
+#   - Kotlin / KSP / Dagger(Hilt) / kotlinx / Coil / MockK / Turbine /
+#     Robolectric / JUnit: Maven Central + the projects' GitHub release notes.
+# AndroidX lines were additionally checked for `minCompileSdk` compatibility
+# with compileSdk 35 (this project's target — the pin is ADR-014's decision)
+# via each artifact's aar-metadata.properties.
+#
+# Dependency set = ADR-005 (specs/decisions/005-technology-stack.md).
+# Drive/REST client dependencies are deliberately absent: per the owner's
+# decision they are deferred to Phase 5 (after ADR-012 chooses the client).
+# No Retrofit, no google-api-services, no Drive SDK below.
+
+[versions]
+# Build tooling
+agp = "9.4.1"
+kotlin = "2.4.20"
+ksp = "2.3.12"
+
+# AndroidX / Compose (BOM 2026.06.01 pins compose ui 1.11.4, minCompileSdk 35)
+composeBom = "2026.06.01"
+activityCompose = "1.10.1"
+coreKtx = "1.16.0"
+lifecycle = "2.10.0"
+navigationCompose = "2.9.8"
+
+# Dependency injection (ADR-005 stack)
+hilt = "2.60.1"
+hiltNavigationCompose = "1.3.0"
+androidxHilt = "1.4.0"
+
+# Persistence / background work (ADR-005 stack)
+room = "2.8.5"
+work = "2.11.2"
+
+# Auth (Credential Manager per ADR-005)
+credentials = "1.6.0"
+googleid = "1.2.1"
+
+# Images — FB2 covers (ADR-005)
+# 3.4.0 is the newest Coil line with aar-metadata minCompileSdk <= 35
+# (verified from the AARs themselves: 3.4.0 -> 35, 3.5.0 -> 36, 3.6.x -> 37);
+# 3.5.0+ would raise the required compileSdk to 36/37 and break the pin.
+coil = "3.4.0"
+
+# Kotlin ecosystem
+kotlinxSerializationJson = "1.11.0"
+kotlinxCoroutines = "1.11.0"
+
+# Tests (ADR-005: JUnit 5 + MockK + Turbine + Robolectric)
+# The row's "JUnit 5" is realized as the JUnit Jupiter line, pinned at 6.x:
+# same Jupiter platform the row names, one major newer (unified versioning
+# since JUnit 6) — a version continuation, not a stack change.
+junit = "6.1.3"
+mockk = "1.14.7"
+turbine = "1.2.1"
+robolectric = "4.17"
+
+[libraries]
+# The catalog is a superset of the app dependency set: entries below that
+# :app does not reference yet (navigation-compose, hilt-navigation-compose,
+# lifecycle-runtime-compose, compose-ui-graphics) are pre-adopted version
+# pins — navigation/lifecycle for the Phase 3 screen stack (the navigation
+# decision itself is recorded when first used), ui-graphics for direct
+# graphics use when rendering code needs it. The authoritative referenced
+# set is app/build.gradle.kts.
+# Compose (ADR-005: Compose + Material 3)
+compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+compose-ui = { group = "androidx.compose.ui", name = "ui" }
+compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
+compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+
+# Core / app building blocks
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
+androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }
+androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
+
+# Hilt (app-side DI + androidx.hilt integration artifacts)
+hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hilt-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
+androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
+androidx-hilt-work = { group = "androidx.hilt", name = "hilt-work", version.ref = "androidxHilt" }
+androidx-hilt-compiler = { group = "androidx.hilt", name = "hilt-compiler", version.ref = "androidxHilt" }
+
+# Room
+room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
+room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+
+# Background work
+androidx-work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "work" }
+
+# Credential Manager (androidx.credentials + Google ID token parsing)
+androidx-credentials = { group = "androidx.credentials", name = "credentials", version.ref = "credentials" }
+# Play-services backend of Credential Manager: framework-native only from
+# API 34; needed on API 26..33 (lint: CredentialDependency).
+androidx-credentials-play-services-auth = { group = "androidx.credentials", name = "credentials-play-services-auth", version.ref = "credentials" }
+googleid = { group = "com.google.android.libraries.identity.googleid", name = "googleid", version.ref = "googleid" }
+
+# Images (Coil 3, Compose Multiplatform artifacts resolved via Gradle module metadata)
+coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }
+
+# Kotlin ecosystem
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
+kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "kotlinxCoroutines" }
+
+# Tests (ADR-005)
+junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junit" }
+# Vintage engine runs Robolectric's JUnit 4-based RobolectricTestRunner on the JUnit Platform
+junit-vintage-engine = { group = "org.junit.vintage", name = "junit-vintage-engine", version.ref = "junit" }
+mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
+turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
+# JUnit 6 unified versioning: platform shares the jupiter/vintage version
+junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher", version.ref = "junit" }
+robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light-only theme per ADR-006; replaced by the real Material 3 theme
+         when the UI phases land. NoActionBar: Compose draws everything. -->
+    <style name="Theme.NireLiburu" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

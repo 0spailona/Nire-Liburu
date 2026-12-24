@@ -2,12 +2,6 @@
 
 Navigation for this project's specification system. Find your task, read the listed specs.
 
-> **Design-stage specs:** these specs describe an agreed design for which
-> code does not exist yet (bootstrap phase). Paths in `Key Files` sections
-> are planned locations and carry `<!-- TODO: verify -->` markers. When the
-> first code lands, verify each claim against the actual code and remove
-> this notice.
-
 ## Task → Spec Table
 
 | Task | Read |
@@ -34,6 +28,9 @@ Navigation for this project's specification system. Find your task, read the lis
 | Why portrait lock, PDF zoom, backup opt-out / no search, rename, selection | [ADR-009](decisions/009-reader-interaction-and-backup.md) |
 | Why floating menu button, settings screen, RU default, multi-import, 20 MB guard, seek | [ADR-010](decisions/010-reader-chrome-settings-language-ux.md) |
 | Why never-read sort last / delete via card long-press | [ADR-011](decisions/011-library-grid-sort-and-delete-entry.md) |
+| Why Retrofit/REST for Drive (no Google Java client) | [ADR-012](decisions/012-drive-api-client.md) |
+| Why Credential Manager + AuthorizationClient, per-build-type OAuth clients | [ADR-013](decisions/013-oauth-client-mechanism.md) |
+| Why target/compile SDK stays 35 for now | [ADR-014](decisions/014-compile-target-sdk-pin.md) |
 
 ## Dependency Graph
 
@@ -44,7 +41,7 @@ architecture/overview.md ──┬──► domains/auth/README.md ────�
                            │                                        │
                            ├──► domains/reading/README.md ──► domains/sync/README.md
                            │
-                           └──► decisions/001…011 (rationale for all of the above)
+                           └──► decisions/001…014 (rationale for all of the above)
 ```
 
 Reading order for a new contributor: overview → ADRs 001–003, 007 → domain
@@ -79,5 +76,8 @@ specs/
     ├── 008-v1-scope-revision.md
     ├── 009-reader-interaction-and-backup.md
     ├── 010-reader-chrome-settings-language-ux.md
-    └── 011-library-grid-sort-and-delete-entry.md
+    ├── 011-library-grid-sort-and-delete-entry.md
+    ├── 012-drive-api-client.md
+    ├── 013-oauth-client-mechanism.md
+    └── 014-compile-target-sdk-pin.md
 ```

@@ -8,19 +8,19 @@ fb2 chapter sheet), and a page renderer for PDF.
 
 ## Key Files
 
-- `app/src/main/kotlin/…/reading/ReaderViewModel.kt` — reader screen state,
+- `app/src/main/java/com/nireliburu/reading/ReaderViewModel.kt` — reader screen state,
   position persistence triggers <!-- TODO: verify when code exists -->
-- `app/src/main/kotlin/…/reading/TextPaginators.kt` — txt/fb2 pagination
+- `app/src/main/java/com/nireliburu/reading/TextPaginators.kt` — txt/fb2 pagination
   (CharSequence → pages of char ranges)
-- `app/src/main/kotlin/…/reading/Fb2Parser.kt` — XML pull parser →
+- `app/src/main/java/com/nireliburu/reading/Fb2Parser.kt` — XML pull parser →
   chapters + flattened paragraph text
-- `app/src/main/kotlin/…/reading/ChapterSheet.kt` — flat fb2 TOC sheet,
+- `app/src/main/java/com/nireliburu/reading/ChapterSheet.kt` — flat fb2 TOC sheet,
   jump to chapter `charOffset` (ADR-008) <!-- TODO: verify when code
   exists -->
-- `app/src/main/kotlin/…/reading/PdfPageRenderer.kt` — PdfRenderer wrapper
+- `app/src/main/java/com/nireliburu/reading/PdfPageRenderer.kt` — PdfRenderer wrapper
   with bitmap recycling and page cache
-- `app/src/main/kotlin/…/reading/ReadingPosition.kt` — position model
-- `app/src/main/kotlin/…/reading/ReaderMenuPanel.kt` — floating-button
+- `app/src/main/java/com/nireliburu/reading/ReadingPosition.kt` — position model
+- `app/src/main/java/com/nireliburu/reading/ReaderMenuPanel.kt` — floating-button
   menu: position indicator, seek slider, actions (ADR-010)
   <!-- TODO: verify when code exists -->
 
@@ -117,7 +117,9 @@ close book: Room UPDATE progress ─► Sync: enqueue push (cloud mode)
   style in v1); identical inputs produce identical pagination.
 - The reader functions with network disabled in both modes.
 - PDF rendering recycles the previous page bitmap before rendering the next;
-  at most 3 pages stay cached (~current ±1) <!-- TODO: verify budget -->.
+  at most 3 pages stay cached (~current ±1); the byte budget is fixed in
+  code as `app/src/main/java/com/nireliburu/core/AppConfig.kt`
+  `PdfCacheBudget` (fit-width bound, T0.2).
 - A position is persisted to Room at minimum on page turn, on close, and on
   `onStop`.
 

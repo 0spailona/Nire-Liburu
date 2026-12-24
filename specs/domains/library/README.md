@@ -8,13 +8,13 @@ and presenting the library as a cover grid.
 
 ## Key Files
 
-- `app/src/main/kotlin/…/library/LibraryViewModel.kt` — library screen
+- `app/src/main/java/com/nireliburu/library/LibraryViewModel.kt` — library screen
   state <!-- TODO: verify when code exists -->
-- `app/src/main/kotlin/…/library/ImportBookUseCase.kt` — SAF uri → app
+- `app/src/main/java/com/nireliburu/library/ImportBookUseCase.kt` — SAF uri → app
   storage copy → hash → parse → Room insert
-- `app/src/main/kotlin/…/library/Fb2MetadataParser.kt` — title-info
+- `app/src/main/java/com/nireliburu/library/Fb2MetadataParser.kt` — title-info
   extraction (title, author, cover href)
-- `app/src/main/kotlin/…/library/BookRepository.kt` — Room CRUD + Drive
+- `app/src/main/java/com/nireliburu/library/BookRepository.kt` — Room CRUD + Drive
   linkage (`driveFileId`)
 
 ## Core Types
@@ -114,6 +114,10 @@ delete book ──► confirmation dialog (ADR-008):
 - The library renders an adaptive cover grid (2–3 columns by screen width),
   sorted by `lastReadAt` descending (most recent first), never-read books
   (null `lastReadAt`) always after read ones (ADR-011).
+  The order inside the never-read group is fixed in code:
+  `app/src/main/java/com/nireliburu/core/AppConfig.kt`
+  `NeverReadOrderingRule` (T0.2; ADR-011 leaves it as an implementation
+  detail).
 - Deleting a book always goes through long-press on the grid card and the
   ADR-008 confirmation dialog; tap always opens the book, and no other
   delete surface exists (ADR-011). In Cloud mode the dialog
@@ -133,9 +137,12 @@ delete book ──► confirmation dialog (ADR-008):
   a single inner `.fb2`, unpacked at import — ADR-004), `.pdf`
   (`application/pdf`).
 - SAF picker mode: multi-select (ADR-010).
-- Metered-download threshold: 20 MB (ADR-010) <!-- TODO: verify constant
-  value -->.
-- Cover thumbnail size: 256 px longest side <!-- TODO: verify -->.
+- Metered-download threshold: 20 MB (ADR-010) — fixed in code as
+  `app/src/main/java/com/nireliburu/core/AppConfig.kt` `MobileDataGuardBytes`
+  (`MAX_BYTES` = 20 × 10⁶ bytes, decimal MB).
+- Cover thumbnail size: 256 px longest side — fixed in code as
+  `app/src/main/java/com/nireliburu/core/AppConfig.kt` `CoverImageCap`
+  (`MAX_DIMENSION_PX` = 256).
 
 ## Extension Points
 

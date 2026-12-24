@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Backup opt-out, API 31+ rules (ADR-009 p.4).
+
+  allowBackup="false" already stops all backup/restore; these rules are the
+  second line of defence: EVERY domain is excluded for BOTH cloud backup and
+  device-to-device (D2D) transfer, so nothing leaves the device even if the
+  manifest flag is ever flipped back — and because on some OEM devices D2D
+  migration cannot be disabled by allowBackup alone, the rules block it.
+
+  NOTE: a transfer section that is omitted entirely means "enabled by default
+  for all content" — therefore both sections are present, and both exclude
+  everything (nothing is backed up / transferred at all).
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+        <exclude domain="device_root" path="." />
+        <exclude domain="device_file" path="." />
+        <exclude domain="device_database" path="." />
+        <exclude domain="device_sharedpref" path="." />
+    </cloud-backup>
+
+    <device-transfer>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+        <exclude domain="device_root" path="." />
+        <exclude domain="device_file" path="." />
+        <exclude domain="device_database" path="." />
+        <exclude domain="device_sharedpref" path="." />
+    </device-transfer>
+</data-extraction-rules>

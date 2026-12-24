@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Default (fallback) locale resources: RUSSIAN per ADR-010 p.3 / ADR-006.
+  A device locale that is neither ru nor en falls back to this file.
+  English translations live in values-en/; every string added here must
+  have an EN counterpart (lint-enforced from Phase 6, task T6.2).
+-->
+<resources>
+
+    <!-- Brand name: not translated, kept identical in values-en/. -->
+    <string name="app_name">Nire-Liburu</string>
+
+</resources>

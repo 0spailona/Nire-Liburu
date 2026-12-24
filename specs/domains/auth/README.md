@@ -8,17 +8,17 @@ operating mode (Local / Cloud) to the rest of the app.
 
 ## Key Files
 
-- `app/src/main/kotlin/…/auth/SignInViewModel.kt` — screen state and sign-in
+- `app/src/main/java/com/nireliburu/auth/SignInViewModel.kt` — screen state and sign-in
   actions <!-- TODO: verify when code exists -->
-- `app/src/main/kotlin/…/auth/WelcomeScreen.kt` — first-launch welcome
+- `app/src/main/java/com/nireliburu/auth/WelcomeScreen.kt` — first-launch welcome
   screen: "Sign in with Google" / "Skip — local mode" (ADR-008)
   <!-- TODO: verify when code exists -->
-- `app/src/main/kotlin/…/auth/SettingsScreen.kt` — Settings screen: Account
+- `app/src/main/java/com/nireliburu/auth/SettingsScreen.kt` — Settings screen: Account
   section (email, mode, sign-out) + Reader section (NavMode); reachable
   from the Library toolbar (ADR-010) <!-- TODO: verify when code exists -->
-- `app/src/main/kotlin/…/auth/AccountRepository.kt` — wraps Credential
+- `app/src/main/java/com/nireliburu/auth/AccountRepository.kt` — wraps Credential
   Manager, stores the active Google account <!-- TODO: verify -->
-- `app/src/main/kotlin/…/auth/TokenProvider.kt` — returns a valid access
+- `app/src/main/java/com/nireliburu/auth/TokenProvider.kt` — returns a valid access
   token for Drive scopes, performing silent refresh <!-- TODO: verify -->
 
 ## Core Types
@@ -41,7 +41,8 @@ first launch ──► WELCOME screen (shown once — ADR-008)
       ├─ skip ────────────────► LOCAL mode (no account) → Library screen
       └─ "Sign in with Google" ──► Credential Manager sheet
                                        │ GetGoogleIdOption
-                                       │ scopes: drive.file (ADR-007)
+                                       │ no OAuth scopes — ID token only
+                                       │ (ADR-013 Decision p.6)
                                        ▼
                               GoogleIdToken ──► AccountRepository saves account
                                        │
@@ -85,7 +86,10 @@ Settings screen (ADR-010; entry from Library toolbar):
 - OAuth scope: `drive.file` (non-sensitive; the only scope — ADR-007;
   `drive.appdata` is not requested).
 - OAuth client id: per build type, in `local.properties` / CI secrets
-  (never committed) <!-- TODO: verify mechanism during setup -->.
+  (never committed); mechanism closed by ADR-013, Decision p.5:
+  `resValue`/manifest placeholder per build type, injected at build time
+  (clients per ADR-013 Decision p.1–2: two Android OAuth clients keyed by
+  SHA-1 + one Web client for `setServerClientId`).
 - UI language: `values/` = Russian (default), `values-en/` = English;
   any other device locale falls back to Russian; no in-app language
   switcher in v1 (ADR-010 confirms ADR-006).

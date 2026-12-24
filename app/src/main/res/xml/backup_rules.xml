@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Backup opt-out, API 30 and lower (ADR-009 p.4) — the complement of
+  data_extraction_rules.xml, wired via android:fullBackupContent (ignored on
+  API 31+, where the extraction rules take over).
+
+  Default behaviour here is include-all, so backing up nothing must be
+  explicit: every domain is excluded. No auth tokens, no Room DB, no
+  downloaded books ever enter the platform backup; Drive (ADR-001/007)
+  stays the only cloud copy.
+-->
+<full-backup-content>
+    <exclude domain="root" path="." />
+    <exclude domain="file" path="." />
+    <exclude domain="database" path="." />
+    <exclude domain="sharedpref" path="." />
+    <exclude domain="external" path="." />
+    <exclude domain="device_root" path="." />
+    <exclude domain="device_file" path="." />
+    <exclude domain="device_database" path="." />
+    <exclude domain="device_sharedpref" path="." />
+</full-backup-content>

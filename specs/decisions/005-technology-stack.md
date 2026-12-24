@@ -3,7 +3,8 @@
 ## Status
 
 Accepted (partially superseded by [ADR-007](./007-progress-in-visible-drive-folder.md):
-OAuth scope note in the Drive row)
+OAuth scope note in the Drive row; also by [ADR-014](./014-compile-target-sdk-pin.md):
+Target SDK row pinned at 35 for Phase 0)
 
 ## Context
 

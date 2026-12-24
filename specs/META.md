@@ -2,8 +2,6 @@
 
 This document defines the format, rules, and procedures for creating and maintaining project specifications. It is the source of truth for how specs are structured.
 
-> **Bootstrap state:** this spec system was initialized before any application code existed in this repository. No architecture, domain, or contract specs have been generated — they must be derived from actual code (see [Bootstrap Phase](WORKFLOW.md#2-bootstrap-phase)). Remove this notice once the first code-derived specs exist.
-
 ## Purpose
 
 Specifications provide AI coding agents with deterministic context about system behavior, interfaces, and architectural decisions. They enable agents to make safe, informed changes without extensive codebase exploration.
@@ -24,17 +22,15 @@ specs/
 ├── META.md                         this file
 ├── INDEX.md                        navigation: task -> spec file(s)
 ├── WORKFLOW.md                     reference guide for spec system usage
+├── roadmap.md                      implementation roadmap (phases, tasks, acceptance criteria)
 │
 ├── architecture/                   system-level (layers, flows, security)
-│                                   — empty until code exists
 ├── domains/                        by business domain (NOT file structure)
 │   ├── <domain>/
 │   │   ├── README.md               domain overview (entry point)
 │   │   └── <component>.md          component detail
 │   └── <single-file-domain>.md     domain with one file
-│                                   — empty until code exists
 ├── contracts/                      interfaces between layers
-│                                   — empty until code exists
 └── decisions/                      Architecture Decision Records
     └── _template.md                ADR template
 ```
