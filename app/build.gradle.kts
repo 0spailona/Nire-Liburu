@@ -59,6 +59,13 @@ android {
     }
 }
 
+// Room schema export: the generated JSON for schema v1 lands in
+// app/schemas so later versions get a reviewed migration history
+// (NireLiburuDatabase KDoc; roadmap T1.2).
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
     // Compose + Material 3 (ADR-005)
     implementation(platform(libs.compose.bom))
@@ -103,6 +110,13 @@ dependencies {
     // Kotlin ecosystem (ADR-005)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
+
+    // Instrumented tests (androidTest; roadmap T1.2 AC: instrumented Room
+    // tests on an emulator — core for ApplicationProvider, ext.junit for
+    // AndroidJUnit4, runner for the configured AndroidJUnitRunner)
+    androidTestImplementation(libs.androidx.test.core)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.runner)
 
     // Tests (ADR-005: JUnit 5 + MockK + Turbine + Robolectric)
     testImplementation(libs.junit.jupiter)

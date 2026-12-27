@@ -20,26 +20,69 @@ deferred retries and the one-time local→cloud mode upgrade.
 
 ## Core Types
 
+The progress document exists in three representations (ADR-002): the wire
+type (what is serialized to `Nire-Liburu/progress/<bookId>.json`), the flat
+Room cache row (local store between sync points), and the flat Room queue
+row (deferred push).
+
+**Wire type** — `app/src/main/java/com/nireliburu/core/model/ProgressRecord.kt`; `position` is polymorphic
+on the JSON `"kind"` discriminator (`ReadingPosition.CharOffset` for
+txt/fb2, `ReadingPosition.Page` for pdf):
+
 ```kotlin
-data class ProgressRecord(          // mirrors progress JSON (ADR-002)
+@Serializable
+data class ProgressRecord(          // wire: progress JSON (ADR-002)
     val schema: Int,                // = 1
     val bookId: String,
-    val format: String,
-    val positionKind: String,       // "charOffset" | "page"
-    val charOffset: Int?,           // txt/fb2
-    val page: Int?,                 // pdf
+    val format: String,             // "txt" | "fb2" | "pdf"
+    val position: ReadingPosition,  // {"kind":"charOffset","charOffset":N}
+                                    // or {"kind":"page","page":N}
     val percent: Float,
     val deviceId: String,
     val revision: Long,
     val updatedAt: String,          // RFC 3339 UTC
 )
+```
 
-data class PendingPush(            // Room queue table
-    val bookId: String,
-    val payload: ProgressRecord,
-    val attempts: Int,
+**Local cache row** — `app/src/main/java/com/nireliburu/data/local/ProgressEntity.kt` (table `progress`);
+flat storage, no polymorphism: the wire position is spelled out as a column
+triple that maps 1:1 to it (`charOffset` set ⇔ txt/fb2, `page` set ⇔ pdf):
+
+```kotlin
+@Entity(tableName = "progress")
+data class ProgressEntity(
+    @PrimaryKey val bookId: String,
+    val format: BookFormat,
+    val positionKind: String,       // "charOffset" | "page"
+    val charOffset: Int?,           // set iff kind == "charOffset" (txt/fb2)
+    val page: Int?,                 // set iff kind == "page" (pdf)
+    val percent: Float,
+    val revision: Long,
+    val updatedAt: Long,            // epoch millis (pushes render RFC 3339)
 )
 ```
+
+**Queue row** — `app/src/main/java/com/nireliburu/data/local/PendingOpEntity.kt` (table `pending_ops`), the
+Room counterpart of the deferred push. It intentionally carries NO
+retry-attempt counter:
+
+```kotlin
+@Entity(tableName = "pending_ops")
+data class PendingOpEntity(
+    @PrimaryKey val bookId: String, // at most one row per book
+    val enqueuedAt: Long,           // epoch millis; a newer close replaces
+                                    // an older unpushed payload (REPLACE)
+    val payload: String,            // progress JSON (schema v1) snapshot
+                                    // taken at close time
+)
+```
+
+Retry attempts are owned by WorkManager, not by the row: the worker reads
+its own attempt count via `ListenableWorker.getRunAttemptCount()`, and the
+≤10-attempts cap comes from the WorkManager configuration
+(`SyncRetryConfig`, see Configuration below). Duplicating that counter in
+Room would drift from WorkManager's retry bookkeeping, so the queue row
+stays as small as the schema above.
 
 ## Flow
 
@@ -54,7 +97,7 @@ LwwResolver: (local vs remote) → winner → effective position
 
 CLOSE BOOK (cloud mode)
    ▼
-revision+1, updatedAt=now → Room UPDATE → enqueue PendingPush
+revision+1, updatedAt=now → Room UPDATE → enqueue PendingOpEntity row
    ▼
 try files.update → success: clear queue row
                   │ failure (offline / 5xx / rate-limit)
@@ -109,8 +152,8 @@ never a progress orphan
 - Library *metadata* refresh (`listBooks()`) runs only in the foreground:
   on entering the Library screen (cloud mode) and on manual
   pull-to-refresh — never in the background (ADR-003 exception).
-- At most one `PendingPush` row per `bookId`; a newer close replaces an older
-  unpushed payload for the same book.
+- At most one pending-op row (`PendingOpEntity`) per `bookId`; a newer close
+  replaces an older unpushed payload for the same book.
 - `revision` strictly increases per book per device across pushes.
 - LWW ordering is total and deterministic: `updatedAt` desc → `revision`
   desc → `deviceId` desc.

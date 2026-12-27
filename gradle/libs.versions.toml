@@ -44,6 +44,14 @@ work = "2.11.2"
 credentials = "1.6.0"
 googleid = "1.2.1"
 
+# Instrumented tests (androidTest) — roadmap T1.2 acceptance criterion
+# ("Instrumented Room tests"). Stable lines from the androidx.test releases
+# page (developer.android.com/jetpack/androidx/releases/test, Nov 2026):
+# core 1.7.0, ext:junit 1.3.0, runner 1.7.0.
+androidxTestCore = "1.7.0"
+androidxTestExtJunit = "1.3.0"
+androidxTestRunner = "1.7.0"
+
 # Images — FB2 covers (ADR-005)
 # 3.4.0 is the newest Coil line with aar-metadata minCompileSdk <= 35
 # (verified from the AARs themselves: 3.4.0 -> 35, 3.5.0 -> 36, 3.6.x -> 37);
@@ -108,6 +116,11 @@ androidx-credentials = { group = "androidx.credentials", name = "credentials", v
 # API 34; needed on API 26..33 (lint: CredentialDependency).
 androidx-credentials-play-services-auth = { group = "androidx.credentials", name = "credentials-play-services-auth", version.ref = "credentials" }
 googleid = { group = "com.google.android.libraries.identity.googleid", name = "googleid", version.ref = "googleid" }
+
+# Instrumented tests (androidTest; roadmap T1.2 AC)
+androidx-test-core = { group = "androidx.test", name = "core", version.ref = "androidxTestCore" }
+androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxTestExtJunit" }
+androidx-test-runner = { group = "androidx.test", name = "runner", version.ref = "androidxTestRunner" }
 
 # Images (Coil 3, Compose Multiplatform artifacts resolved via Gradle module metadata)
 coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }

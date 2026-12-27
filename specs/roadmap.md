@@ -1,6 +1,7 @@
 # Implementation Roadmap
 
-Status: Approved (design); execution owner-sanctioned — Phase 0 (T0.1–T0.2) executed
+Status: Approved (design); execution owner-sanctioned — Phase 0 (T0.1–T0.2) and
+Phase 1 (T1.1–T1.2) executed (Phase 1 on branch `t-1`)
 
 This file is the execution plan for building the Nire-Liburu v1 Android app
 from the specs in this repository. It does not change any decision: every task
@@ -13,7 +14,7 @@ Sources of truth (read order for any task): [INDEX.md](./INDEX.md) →
 ## Phases
 
 - [x] Phase 0 — Project bootstrap
-- [ ] Phase 1 — Data layer (models, Room, repositories)
+- [x] Phase 1 — Data layer (models, Room, repositories)
 - [ ] Phase 2 — Formats: txt + fb2 parsing and pagination engine
 - [ ] Phase 3 — Library: import, grid, delete
 - [ ] Phase 4 — Reader: rendering, navigation, menu
